@@ -1,0 +1,17 @@
+services:
+  cryptsat:
+    image: jlesage/keepassxc:latest
+    container_name: cryptsat-me
+    environment:
+      - TZ=${TZ:-America/New_York}
+      - KEEP_APP_RUNNING=1
+      - SECURE_CONNECTION=0
+      - DISPLAY_WIDTH=${DISPLAY_WIDTH:-1024}
+      - DISPLAY_HEIGHT=${DISPLAY_HEIGHT:-640}
+      - QT_SCALE_FACTOR=${QT_SCALE_FACTOR:-1.75}
+    volumes:
+      - ${CONFIG_PATH}:/config:rw
+      - ${PASSWORDS_PATH}:/passwords:ro
+    ports:
+      - "${HOST_PORT:-3001}:5800"
+    restart: unless-stopped

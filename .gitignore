@@ -1,0 +1,18 @@
+# Local environment — contains host-specific paths
+.env
+
+# Sensitive files (paranoia)
+*.kdbx
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+secrets/
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
